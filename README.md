@@ -70,7 +70,7 @@ clientEntityMode = "ClientMasterAllowed"
 <OpenStarbound>\win\asset_packer.exe <starbound-bh-jam> <OpenStarbound>\mods\BHJam.pak
 ```
 
-**不要**和原来的 BlackHoleTest 同时安装。两者使用相同的 `bh_jam` 脚本上下文和 `bh_jambox`、`bh_conductor`、`bh_jammin` 资源 ID。
+**不要**和BlackHoleTest 同时安装。两者使用相同的 `bh_jam` 脚本上下文和 `bh_jambox`、`bh_conductor`、`bh_jammin` 资源 ID。
 
 启动后检查 `starbound.log`：
 
