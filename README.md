@@ -1,7 +1,9 @@
 # BH Jam
 
 一个独立的 Starbound / OpenStarbound 合奏 mod。放下 **Jam Box**，用 Songbook 播放 ABC 曲子，NPC 乐队会跟着演奏其他轨道；队友可以拿自己的乐器加入指定轨道，**指挥棒**可以单独静音某个演奏者。
-基本上vibecoding（被打
+-基本上全程vibecoding（被打
+-支持多轨演奏，但是需要以乐器名字命名音轨。
+
 
 **版本：** `0.1.0-beta`  
 **游戏：** Starbound 1.4.4  
