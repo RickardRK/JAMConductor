@@ -50,13 +50,11 @@ BH ABC index: N tracks
 
 重新开始演奏即可。**不要**对 paused 盒子再次交互：再次交互会清空整组。
 
-### `/bhjamstop`
+### 停止但保留盒子
 
-```text
-/bhjamstop
-```
+演奏中交互 Jam Box 会暂停 session，盒子里的 NPC 仍留在场上。再次交互 paused 盒子会清空整组，但不会删除盒子本身。
 
-停止当前本地 session 并暂停盒子，但不会删除地上的 Jam Box。
+当前版本没有 `/bhjamstop` 聊天命令。
 
 ### 自然结束
 

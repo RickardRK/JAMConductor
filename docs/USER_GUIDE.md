@@ -54,13 +54,13 @@ Interact with the box **while the band is performing**.
 Start playing again. Do not interact with the paused box: interacting with a
 paused box clears the group.
 
-### `/bhjamstop`
+### Stop while keeping the box
 
-```text
-/bhjamstop
-```
+Interact with the Jam Box while performing to pause the session. The box and NPCs
+remain placed. Interact with the paused box again to clear the group; the box
+itself is not deleted.
 
-Stops the local session and pauses the box, but does not delete the placed box.
+There is no `/bhjamstop` chat command in this build.
 
 ### Natural end
 
