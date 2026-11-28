@@ -1,6 +1,7 @@
 # BH Jam
 
 一个独立的 Starbound / OpenStarbound 合奏 mod。放下 **Jam Box**，用 Songbook 播放 ABC 曲子，NPC 乐队会跟着演奏其他轨道；队友可以拿自己的乐器加入指定轨道，**指挥棒**可以单独静音某个演奏者。
+基本上vibecoding（被打
 
 **版本：** `0.1.0-beta`  
 **游戏：** Starbound 1.4.4  
@@ -149,7 +150,6 @@ cat
 spiderdroid
 ```
 
-`neko` 有意保留，不加入黑名单。
 
 空间站/前哨站里已经存在的 NPC 由它们自己的 npctype 脚本控制。只有脚本包含 `bh_npc_react` 时，BHJam 才能让它们做演奏/舞蹈动画；完全重写这些 NPC 的 outpost overhaul 不会响应。要稳定使用 mod 种族，请用 Jam Box 刷一组新的 `bh_jammin`。
 
@@ -192,7 +192,7 @@ projectiles/   conductor marker
 stats/         conductor highlight
 ```
 
-这个仓库本身就是 asset root，打包时不要再套一层父目录。
+这个仓库本身就是 asset root，打包时不要再套一层父目录。//？
 
 ## 开发/发布
 
@@ -211,7 +211,7 @@ bh_jam box: spawn <id> species=<name>
 bh_conductor aim target=...
 ```
 
-发布流程：
+发布流程：//我也要写吗？
 
 1. 更新 `_metadata` 和 `CHANGELOG.md`
 2. 用 `assets/packed.pak` 校验
@@ -229,9 +229,3 @@ bh_conductor aim target=...
 商业使用需要版权所有者事先书面授权；请在 GitHub Issues 里联系。
 
 这不是 OSI 定义的开源许可证，因为禁止商业使用。请不要把它描述为 OSI open source。
-
-原始 BlackHole 署名已保留。如果复用了其他 MIT 代码，那部分仍保留原 MIT 许可。
-
-## 致谢
-
-原 BlackHole mod 作者：BlackHole。
