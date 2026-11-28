@@ -1,0 +1,27 @@
+{
+  "type": "bh_jammin",
+  "baseType": "villager",
+  "damageTeamType": "friendly",
+  "persistent": false,
+  "scriptConfig": {
+    "behavior": "simple",
+    "behaviorConfig": {
+      "alwaysRun": false,
+      "wanderWaitTime": [
+        8.0,
+        16.0
+      ],
+      "wanderTime": [
+        0.3,
+        0.8
+      ],
+      "wanderDistance": 5
+    },
+    "greetingChance": 0.0,
+    "dialog": {}
+  },
+  "scripts": [
+    "/npcs/bmain.lua",
+    "/npcs/bh_jammin.lua"
+  ]
+}

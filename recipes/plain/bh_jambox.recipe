@@ -1,0 +1,25 @@
+{
+  "input": [
+    {
+      "item": "plantfibre",
+      "count": 20
+    },
+    {
+      "item": "goldbar",
+      "count": 2
+    },
+    {
+      "item": "silverbar",
+      "count": 2
+    }
+  ],
+  "duration": 5,
+  "output": {
+    "item": "bh_jambox",
+    "count": 1
+  },
+  "groups": [
+    "plain",
+    "all"
+  ]
+}

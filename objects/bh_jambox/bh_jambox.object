@@ -1,0 +1,40 @@
+{
+  "objectName": "bh_jambox",
+  "printable": true,
+  "rarity": "Common",
+  "category": "decorative",
+  "price": 500,
+  "description": "A little box that calls a random street band.",
+  "shortdescription": "Jam Box",
+  "race": "generic",
+  "inventoryIcon": "bh_jamboxicon.png",
+  "orientations": [
+    {
+      "image": "bh_jambox.png",
+	  "direction" : "left",
+	  "flipImages" : true,
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    },{
+      "image": "bh_jambox.png",
+	  "direction" : "right",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaceScan": 0.1,
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "scripts": [
+    "/objects/bh_jambox/bh_jambox.lua"
+  ]
+}

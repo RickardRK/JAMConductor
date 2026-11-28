@@ -1,0 +1,26 @@
+{
+  "itemName": "bh_conductor",
+  "price": 0,
+  "maxStack": 1,
+  "rarity": "Rare",
+  "category": "tool",
+  "description": "A conductor's baton. Aim at a jam NPC and use primary fire to mute or unmute it.",
+  "shortdescription": "Conductor's Baton",
+  "tooltipKind": "base",
+  "twoHanded": true,
+  "allowFlip": true,
+  "inventoryIcon": "bh_conductoricon.png",
+  "animation": "bh_conductor.animation",
+  "animationParts": {
+    "baton": "bh_conductor.png"
+  },
+  "animationCustom": {},
+  "scripts": [
+    "bh_conductor.lua"
+  ],
+  "scriptDelta": 1,
+  "animationScripts": [
+    "/items/active/bh_conductor/bh_conductor_draw.lua"
+  ],
+  "animationDelta": 1
+}

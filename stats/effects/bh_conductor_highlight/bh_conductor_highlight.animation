@@ -1,0 +1,24 @@
+{
+  "particleEmitters": {
+    "ring": {
+      "enabled": true,
+      "emissionRate": 24.0,
+      "particles": [
+        {
+          "particle": {
+            "type": "animated",
+            "animation": "/animations/bh_conductor_highlight/ring.animation",
+            "size": 1.0,
+            "fade": 0.65,
+            "position": [0.0, 0.0],
+            "offsetRegion": [0, 0, 0, 0],
+            "destructionTime": 0.18,
+            "initialVelocity": [0, 0],
+            "finalVelocity": [0, 0],
+            "timeToLive": 0.18
+          }
+        }
+      ]
+    }
+  }
+}

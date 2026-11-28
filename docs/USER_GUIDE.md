@@ -1,0 +1,194 @@
+# BH Jam — User Guide
+
+BH Jam turns a placed **Jam Box** into a small NPC band that follows the ABC song
+you play from the Starbound Songbook. In multiplayer, party members can join the
+band with their own instruments.
+
+## 1. Requirements
+
+- Starbound 1.4.4
+- OpenStarbound 0.1.14 on both client and server
+- The mod installed on both sides for multiplayer
+
+Do not install this standalone mod together with the original BlackHole test mod:
+they use the same `bh_jam` script context and item/object ids.
+
+## 2. Install
+
+Copy the `starbound-bh-jam` folder into:
+
+```text
+<OpenStarbound>\mods\starbound-bh-jam\
+```
+
+Start the game once and check `starbound.log`:
+
+```text
+BH ABC index: N tracks
+```
+
+If that line is missing, the mod did not load.
+
+## 3. First performance
+
+1. Craft a **Jam Box** and place it on the ground.
+2. Interact with it once while not performing.
+3. Four `bh_jammin` NPCs spawn around the box.
+4. Open a song in the Songbook and start playing.
+5. The NPCs join the player's band and fill the other instrument tracks.
+
+The captain's player Songbook is the timing lead. NPCs are followers.
+
+## 4. Pause, stop, resume
+
+### Pause with the box
+
+Interact with the box **while the band is performing**.
+
+- The player's local proxies are stopped.
+- The NPCs stay in the world.
+- The box enters the paused state.
+
+### Resume
+
+Start playing again. Do not interact with the paused box: interacting with a
+paused box clears the group.
+
+### `/bhjamstop`
+
+```text
+/bhjamstop
+```
+
+Stops the local session and pauses the box, but does not delete the placed box.
+
+### Natural end
+
+After the last track ends, the proxies report their end. The owner waits for the
+band to finish and then teleports the NPCs away. Removing or picking up the box
+also despawns that box's band; the NPCs do not drop their instruments.
+
+## 5. Party play
+
+1. The captain places and activates the box.
+2. The captain starts a song.
+3. A party member holding a matching instrument receives an offer.
+4. The member joins one free track using their own instrument and body animation.
+
+The member's local ABC is not shared. The captain's band is authoritative.
+
+### Member stops playing
+
+After roughly five seconds without activity, the captain starts the NPC cover for
+that member's track. The track does not go silent.
+
+### Member re-equips the instrument
+
+When the member equips the assigned instrument again, the member sends a resume
+request. The captain parks the cover and sends a fresh join message so the member
+rejoins the current band.
+
+If the member equips an instrument with no matching track, the existing cover
+continues playing.
+
+### Captain switches away
+
+If the captain switches to the conductor or another item during a song, a spare
+NPC can take over the captain's track. This is the captain backup.
+
+## 6. Custom species and dances
+
+The Jam Box builds its spawn pool from the interacting player, vanilla species,
+and loaded `/species/*.species` assets. Selection is random. A species with no
+usable humanoid body is skipped and replaced by a fallback roll.
+
+Idle dance selection tries:
+
+```text
+<species>dance
+hylotldance
+armswingdance / wiggledance / posedance / titanic
+```
+
+If none exists for that species, the NPC uses a happy emote.
+
+Existing outpost/space-station NPCs are controlled by their own NPC scripts. BHJam
+can only animate them if their npctype includes `bh_npc_react`; a mod that fully
+replaces those NPC scripts will not respond. Spawning a fresh `bh_jammin` band
+from a Jam Box is the reliable path for custom races.
+
+## 7. Conductor's Baton
+
+The baton is a separate craftable tool.
+
+| Input | Action |
+|---|---|
+| Primary fire | mute / unmute the aimed `bh_jammin` |
+| Secondary fire | hold to draw a persistent gold aim line |
+| Aim | highlight the targeted jam NPC |
+
+Mute is per target. It is useful for checking one track without stopping the whole
+band.
+
+## 8. Troubleshooting
+
+### The box does nothing
+
+- Make sure the box has no other owner.
+- Interact once while idle.
+- Check that the world is not paused and the player is in range.
+
+### The box is paused
+
+Start playing to resume. Clicking the paused box clears the group by design.
+
+### A party member does not join
+
+- The member must hold an instrument.
+- The instrument kind must match a free assigned track.
+- Check the captain log for `team offer` and `team member`.
+- Check the member log for `team offer received` and `team join received`.
+
+### A member's track is silent
+
+- Check whether the member stopped playing; an NPC cover should start after
+  about five seconds.
+- Re-equip the assigned instrument to request a resume.
+- Check for `team cover member` and `team resume member` in the log.
+
+### NPCs remain after the song
+
+Look for these lines:
+
+```text
+bh_jam proxy natural end
+bh_jam: ended owner performance
+bh_jam box: cleared owner session
+```
+
+If `natural end` is missing for a target, include the last 100 log lines in a bug
+report.
+
+## 9. Useful log lines
+
+```text
+BH ABC index: N tracks
+bh_jam: performance proxies N assignments M
+bh_jam proxy play target=... kind=... abcLen=... band=...
+bh_jam proxy natural end owner=... target=...
+bh_jam: team reserve ...
+bh_jam: team member ... joined ...
+bh_jam: team cover member ...
+bh_jam: team resume member ...
+bh_jam: ended owner performance ...
+bh_jam box: cleared owner session ...
+```
+
+## 10. Known limitations
+
+See [KNOWN_ISSUES.md](KNOWN_ISSUES.md). The most important:
+
+- A short track already past its end can be resumed at a late band position.
+- Team offer messages can repeat while a team session is alive.
+- `npcs/base.npctype.patch` appends a guard to every NPC and can conflict with
+  mods that fully replace NPC scripts.

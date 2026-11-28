@@ -1,0 +1,10 @@
+{
+  "kind": "bh_conductor_marker",
+  "definition": {
+    "duration": 0.45,
+    "loops": true,
+    "particles": [
+      [ "bh_conductor_marker" ]
+    ]
+  }
+}

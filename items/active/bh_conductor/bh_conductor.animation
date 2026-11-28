@@ -1,0 +1,20 @@
+{
+  "rotationGroups": {
+    "baton_rot": {
+      "angularVelocity": 0,
+      "rotationCenter": [0, 0]
+    }
+  },
+  "animatedParts": {
+    "parts": {
+      "baton": {
+        "properties": {
+          "image": "<partImage>",
+          "centered": true,
+          "offset": [0.2, 0.8],
+          "rotationGroup": "baton_rot"
+        }
+      }
+    }
+  }
+}

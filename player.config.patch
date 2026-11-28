@@ -1,0 +1,7 @@
+[
+  {
+    "op": "add",
+    "path": "/genericScriptContexts/bh_jam",
+    "value": "/scripts/bh_jam_player.lua"
+  }
+]

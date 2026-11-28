@@ -1,0 +1,20 @@
+{
+  "kind": "bh_conductor_marker",
+  "definition": {
+    "type": "animated",
+    "looping": true,
+    "animation": "/animations/bh_conductor_marker/marker.animation",
+    "position": [0, 0],
+    "finalVelocity": [0, 0],
+    "approach": [0, 0],
+    "size": 0.55,
+    "destructionAction": "shrink",
+    "destructionTime": 0.3,
+    "timeToLive": 0.45,
+    "layer": "middle",
+    "variance": {
+      "position": [0.25, 0.25],
+      "size": 0.15
+    }
+  }
+}

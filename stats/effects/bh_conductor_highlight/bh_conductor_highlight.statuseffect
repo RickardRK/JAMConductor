@@ -1,0 +1,6 @@
+{
+  "name": "bh_conductor_highlight",
+  "defaultDuration": 0.3,
+  "animationConfig": "/stats/effects/bh_conductor_highlight/bh_conductor_highlight.animation",
+  "label": "Conductor Highlight"
+}

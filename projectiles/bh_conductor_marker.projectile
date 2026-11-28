@@ -1,0 +1,13 @@
+{
+  "projectileName": "bh_conductor_marker",
+  "image": "bh_conductor_marker.png",
+  "frameNumber": 1,
+  "animationCycle": 10,
+  "speed": 0,
+  "power": 0,
+  "timeToLive": 10,
+  "bounces": -1,
+  "piercing": true,
+  "physics": "default",
+  "damageKind": "default"
+}

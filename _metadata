@@ -1,0 +1,10 @@
+{
+  "author": "BlackHole",
+  "name": "BHJam",
+  "priority": 0,
+  "friendlyName": "BH Jam",
+  "version": "0.1.0",
+  "scripts": {
+    "postLoad": ["/scripts/bh_jam_index.lua"]
+  }
+}

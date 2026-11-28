@@ -1,0 +1,22 @@
+{
+  "itemName": "bh_jamaudioproxy",
+  "price": 0,
+  "rarity": "Common",
+  "category": "Instrument",
+  "shortdescription": "BH Jam Audio Proxy",
+  "description": "Invisible native instrument proxy.",
+  "inventoryIcon": "transparent.png",
+  "image": "transparent.png",
+  "activeImage": "transparent.png",
+  "handPosition": [
+    0,
+    0
+  ],
+  "activeHandPosition": [
+    0,
+    0
+  ],
+  "activeAngle": 0,
+  "twoHanded": true,
+  "kind": "musicbox"
+}
