@@ -37,7 +37,6 @@
   - 左键：静音/解除静音瞄准的 jam NPC
   - 右键：按住绘制持续金色瞄准线
   - 瞄准的 jam NPC 会高亮
-- `/bhjamstop`：停止本地 session，但保留地上的 Jam Box。
 
 ## 前置要求
 
