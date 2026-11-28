@@ -102,7 +102,6 @@ BH species index: N species
 | Songbook | 暂停后重新演奏 | 恢复 session |
 | 指挥棒 | 左键 | 静音 / 解除静音瞄准的 jam NPC |
 | 指挥棒 | 右键按住 | 绘制持续金色瞄准线 |
-| 聊天栏 | `/bhjamstop` | 停止本地 session，保留盒子 |
 
 ## 多人/队伍
 
