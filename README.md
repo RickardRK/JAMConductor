@@ -58,7 +58,7 @@
 clientEntityMode = "ClientMasterAllowed"
 ```
 
-`clientEntityMode = "ClientMasterAllowed"` **不是 OpenStarbound 专属**，原版 Starbound 就有（例如原版 `modularmech.vehicle` 和几种 `mechdrone` 都使用它）。但 BHJam 的客户端主控 NPC + 本地 Songbook 音频代理只在 OpenStarbound 上验证过，**原版 Starbound 未测试，不保证可用**。
+`clientEntityMode = "ClientMasterAllowed"` **不是 OpenStarbound 专属**，原版 Starbound 就有（例如原版 `modularmech.vehicle` 和几种 `mechdrone` 都使用它）。但 BHJam 还依赖 OpenStarbound 的 `_metadata.scripts.postLoad` 生成 `/bh_jam_species.json` 等索引；原版 Starbound 1.4.4 不会执行这个 postLoad。实测原版能放 Jam Box 并生成 NPC，但缺索引且没有代理音频，因此目前必须使用 OpenStarbound。
 
 ## 安装
 

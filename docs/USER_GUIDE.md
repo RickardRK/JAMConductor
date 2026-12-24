@@ -14,9 +14,11 @@ band with their own instruments.
 - The mod installed on both sides for multiplayer
 
 `clientEntityMode = "ClientMasterAllowed"` is a vanilla Starbound capability
-(used by the vanilla modularmech and mech drones), but BHJam's client-side audio
-proxy has only been verified on OpenStarbound 0.1.14. It is untested on vanilla
-Starbound and is not guaranteed to work there.
+(used by the vanilla modularmech and mech drones), but BHJam also depends on
+OpenStarbound's `_metadata.scripts.postLoad` to generate `/bh_jam_species.json`
+and the other indexes; vanilla Starbound 1.4.4 does not run that postLoad.
+In vanilla testing the Jam Box spawned NPCs, but the index asset was missing and
+there was no proxy audio, so OpenStarbound is currently required.
 Proxy audio is client-local: the session owner's client plays the proxy sound;
 other clients see the NPC animation but do not get a second audio source.
 

@@ -7,6 +7,7 @@
 - Added an experimental Asterbound compatibility disclaimer to README: limited smoke testing only, not sufficiently tested.
 - Cleaned the README for public users: removed internal Workshop publishing links, repository layout, and development/release workflow sections; updated the dance description to the generic-only fallback.
 - Corrected the vanilla compatibility wording: `clientEntityMode = "ClientMasterAllowed"` exists in vanilla Starbound; only BHJam's client audio-proxy flow is untested there.
+- Tested vanilla Starbound 1.4.4: BHJam assets and Jam Box loaded, but vanilla does not run the OpenStarbound `_metadata.scripts.postLoad`, so `/bh_jam_species.json` and the ABC index were missing and proxy audio did not play. OpenStarbound remains required.
 
 ### Changed
 
