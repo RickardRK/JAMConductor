@@ -1,5 +1,7 @@
 # Known issues
 
+Last updated: 2026-12-24
+
 This is a beta release. The following are confirmed or high-risk behaviours, not
 hypotheticals.
 

@@ -2,11 +2,16 @@
 
 BH Jam 让放置在地上的 **Jam Box** 召唤一支 NPC 乐队，跟随玩家 Songbook 中播放的 ABC 曲子演奏。多人队伍中，队员可以拿自己的乐器加入对应轨道。
 
+> 当前是 `0.1.0-beta`。核心流程可用，但仍有已知边界情况，详见
+> [KNOWN_ISSUES.md](KNOWN_ISSUES.md)。
+
 ## 1. 前置条件
 
 - Starbound 1.4.4
-- OpenStarbound 0.1.14
+- OpenStarbound 0.1.14（客户端和服务端）
 - 多人游戏时客户端和服务端都要安装本 mod
+
+原版 Starbound 不支持 BHJam 使用的客户端音频 proxy，必须使用 OpenStarbound。proxy 音频只在拥有 session 的客户端本地播放；其他玩家看到 NPC 动作，但不会获得第二份本地音源。
 
 **不要**和原来的 BlackHole 测试 mod 同时安装：两者使用相同的 `bh_jam` 脚本上下文和物品/对象 ID。
 
@@ -18,13 +23,22 @@ BH Jam 让放置在地上的 **Jam Box** 召唤一支 NPC 乐队，跟随玩家 
 <OpenStarbound>\mods\starbound-bh-jam\
 ```
 
+ABC 曲目可以直接放到：
+
+```text
+<OpenStarbound>\assets\user\songs\
+```
+
+这是原版 Songbook 的用户曲库目录。按专辑建立子目录是否会被扫描取决于运行环境；如果 Songbook 看不到曲目，先把 `.abc` 直接放在 `assets/user/songs` 根目录。
+
 启动一次游戏，在 `starbound.log` 中确认：
 
 ```text
 BH ABC index: N tracks
+BH species index: N species
 ```
 
-没有这行说明 mod 没加载。
+没有 `BH ABC index` 说明 mod 没加载。`postLoad` 可能运行两轮，第一轮 `BH species index` 可能是较小的数量，第二轮才是包含已加载 mod 的最终结果。
 
 ## 3. 第一次演奏
 
@@ -58,7 +72,9 @@ BH ABC index: N tracks
 
 ### 自然结束
 
-所有轨道结束后，proxy 会上报结束，owner 等待乐队收尾，然后 NPC 会传送离开。拆掉或拾取 Jam Box 会同时刷走这组 NPC，且不会掉落乐器。
+正常情况下，所有轨道结束后 proxy 会上报结束，owner 等待乐队收尾，然后 NPC 会传送离开。拆掉或拾取 Jam Box 会同时刷走这组 NPC，且不会掉落乐器。
+
+短曲在晚位置恢复是已知例外，详情见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)。
 
 ## 5. 队伍演奏
 

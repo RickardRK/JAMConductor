@@ -357,12 +357,16 @@ local function computeSiblingAssignments(song, playerKind)
     end
   end
 
-  -- A dedicated track folder is recognized by all files carrying "Track N".
-  -- Category folders with many unrelated songs are not merged.
-  if #group < 4 and #dirPaths > 0 and #dirPaths <= 20 then
+  -- A dedicated track folder is recognized only when the current song is
+  -- itself a "Track N" file and every sibling is too. Category folders often
+  -- contain one Track N file next to unrelated standalone songs.
+  local currentFilename = song.resource:match("([^/]+)$") or song.resource
+  local currentHasTrack = currentFilename:lower():match("track%s*%d+") ~= nil
+  if currentHasTrack and #group < 4 and #dirPaths > 0 and #dirPaths <= 20 then
     local allTrackFiles = true
     for _, path in ipairs(dirPaths) do
-      if not path:lower():match("track%s*%d+") then
+      local filename = path:match("([^/]+)$") or path
+      if not filename:lower():match("track%s*%d+") then
         allTrackFiles = false
         break
       end

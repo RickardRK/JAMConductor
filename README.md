@@ -1,11 +1,15 @@
 # BH Jam
 
+
+> **Asterbound 兼容性声明（实验性）**
+> 本 mod 主要针对 Starbound 1.4.4 + OpenStarbound 0.1.14 开发和测试。
+> 我们预期它可以在 Asterbound 上运行，但只在 Asterbound v0.1.7.5 做了有限的烟雾测试（资源加载、NoirBD 存档进入、Jam Box/代理基础流程）。
+> 尚未完成充分的单人、多人、长曲目、高并发音频代理测试，因此 ASB 支持尚未经过足够测试，不保证完整体验；遇到问题请附带 ASB 日志反馈。
+
+> **Asterbound compatibility notice (experimental)**
+> This mod is developed and tested for Starbound 1.4.4 + OpenStarbound 0.1.14. It is expected to run on Asterbound, but only limited smoke testing has been done on Asterbound v0.1.7.5. It has not been sufficiently tested for single-player, multiplayer, long songs, or high-concurrency audio proxies; ASB support is experimental and not guaranteed. Please include the ASB log when reporting issues.
+
 一个独立的 Starbound / OpenStarbound 合奏 mod。放下 **Jam Box**，用 Songbook 播放 ABC 曲子，NPC 乐队会跟着演奏其他轨道；队友可以拿自己的乐器加入指定轨道，**指挥棒**可以单独静音某个演奏者。
-
-基本上全程vibecoding（被打
-
-支持多轨演奏，但是需要以乐器名字命名音轨。
-
 
 **版本：** `0.1.0-beta`  
 **游戏：** Starbound 1.4.4  
@@ -25,6 +29,10 @@
 - [已知问题](#已知问题)
 - [中文完整说明](docs/USER_GUIDE.zh-CN.md)
 - [English user guide](docs/USER_GUIDE.md)
+- [Workshop 中文简介](docs/WORKSHOP_DESCRIPTION.zh-CN.md)
+- [Workshop English description](docs/WORKSHOP_DESCRIPTION.en.md)
+- [宣传视频脚本](docs/WORKSHOP_VIDEO_SCRIPT.md)
+- [Workshop 发布清单](docs/WORKSHOP_RELEASE_CHECKLIST.md)
 
 ## 功能
 
@@ -74,7 +82,15 @@ clientEntityMode = "ClientMasterAllowed"
 <OpenStarbound>\win\asset_packer.exe <starbound-bh-jam> <OpenStarbound>\mods\BHJam.pak
 ```
 
-**不要**和BlackHoleTest 同时安装。两者使用相同的 `bh_jam` 脚本上下文和 `bh_jambox`、`bh_conductor`、`bh_jammin` 资源 ID。
+**不要**和原来的 BlackHoleTest 同时安装。两者使用相同的 `bh_jam` 脚本上下文和 `bh_jambox`、`bh_conductor`、`bh_jammin` 资源 ID。
+
+ABC 曲目可以直接放到原版用户曲库：
+
+```text
+<OpenStarbound>\assets\user\songs\
+```
+
+如果 Songbook 看不到按专辑分目录的曲目，就把 `.abc` 直接放在 `assets/user/songs` 根目录。
 
 启动后检查 `starbound.log`：
 
@@ -82,6 +98,8 @@ clientEntityMode = "ClientMasterAllowed"
 BH ABC index: N tracks
 BH species index: N species
 ```
+
+`postLoad` 可能运行两轮，`BH species index` 以第二轮最终结果为准。
 
 ## 快速开始
 
@@ -152,6 +170,7 @@ cat
 spiderdroid
 ```
 
+`neko` 有意保留，不加入黑名单。
 
 空间站/前哨站里已经存在的 NPC 由它们自己的 npctype 脚本控制。只有脚本包含 `bh_npc_react` 时，BHJam 才能让它们做演奏/舞蹈动画；完全重写这些 NPC 的 outpost overhaul 不会响应。要稳定使用 mod 种族，请用 Jam Box 刷一组新的 `bh_jammin`。
 
@@ -194,7 +213,7 @@ projectiles/   conductor marker
 stats/         conductor highlight
 ```
 
-这个仓库本身就是 asset root，打包时不要再套一层父目录。//？
+这个仓库本身就是 asset root，打包时不要再套一层父目录。
 
 ## 开发/发布
 
@@ -213,7 +232,7 @@ bh_jam box: spawn <id> species=<name>
 bh_conductor aim target=...
 ```
 
-发布流程：//我也要写吗？
+发布流程：
 
 1. 更新 `_metadata` 和 `CHANGELOG.md`
 2. 用 `assets/packed.pak` 校验
@@ -231,3 +250,9 @@ bh_conductor aim target=...
 商业使用需要版权所有者事先书面授权；请在 GitHub Issues 里联系。
 
 这不是 OSI 定义的开源许可证，因为禁止商业使用。请不要把它描述为 OSI open source。
+
+原始 BlackHole 署名已保留。如果复用了其他 MIT 代码，那部分仍保留原 MIT 许可。
+
+## 致谢
+
+原 BlackHole mod 作者：BlackHole。

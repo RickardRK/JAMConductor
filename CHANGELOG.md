@@ -1,4 +1,16 @@
-﻿# Changelog
+# Changelog
+
+## Unreleased
+
+### Docs
+
+- Added an experimental Asterbound compatibility disclaimer to README: limited smoke testing only, not sufficiently tested.
+
+### Changed
+
+- NPC idle dancing now chooses only generic dance IDs. Species-specific dance
+  names were rejected by Asterbound and caused `Invalid dance` log spam; the
+  generic list is portable across OpenStarbound and Asterbound.
 
 ## 0.1.0-beta - 2026-11-28
 
@@ -19,8 +31,10 @@ Initial standalone extraction from the BlackHole test mod.
 - Removed all BlackHole planet, weather, liquid, terrain, parallax, dungeon, and
   unrelated item assets.
 - Removed `.bak_*` files and test logs from the standalone source.
-- Added README, MIT license, `.gitignore`, and known-issues documentation.
+- Added README, license, `.gitignore`, and known-issues documentation.
 - Set `_metadata.name` to `BHJam` / friendly name `BH Jam`.
+- Relicensed the standalone project as source-available, non-commercial under
+  PolyForm Noncommercial 1.0.0. Commercial use requires written permission.
 
 ### Fixed
 
@@ -74,6 +88,12 @@ Initial standalone extraction from the BlackHole test mod.
   reserved team kinds, and the captain backup. This removes the missed
   captain-backup kind and the stale incremental clears.
 - Removed the never-assigned `restartSong` state and its unreachable update block.
+- Track-folder grouping now requires the current song and every sibling filename
+  to contain `Track N`. A standalone song in a category folder is no longer
+  merged with an unrelated `Track 1` file.
+- Kept the original fixed `parseAbcRange` (`21..108`) behavior: no
+  instrument-selection regression was observed, so automatic instrument
+  assignment is not changed speculatively.
 - `bh_jam_stop_keep` and the non-joining box-spawn path now rebuild `usedKinds`.
 - The Jam Box now builds a species pool from the interacting player, vanilla
   species, and loaded `/species/*.species` assets. Spawns fall back safely if a
@@ -94,9 +114,22 @@ Initial standalone extraction from the BlackHole test mod.
   `fuphotonpoptop`, `cat`, and `spiderdroid`.
 - Restored the conductor drawing script to the stable `ForegroundTile+10`
   baseline after an invalid `ParticlesTop` layer caused a Lua exception.
+- Removed the documented `/bhjamstop` chat command. It was never registered;
+  use the Jam Box pause/clear interaction instead.
 - Joining another captain now calls `stopTeam()` before resetting session state,
   and `resetSessionState` clears all captain-side team fields. A player switching
   from captain to member no longer keeps sending old team offers.
+
+### Documentation
+
+- Documented the Songbook user-song path `<OpenStarbound>\assets\user\songs\`.
+- Documented that `postLoad` can run twice and that the second
+  `BH species index` line is the final species count.
+- Added a beta-status note to both user guides and softened the natural-end
+  description for the known short-track exception.
+- Synced the English user guide with the Chinese guide (client-local audio,
+  species blacklist, song paths, and known limitations).
+- Updated `KNOWN_ISSUES.md` for the current documentation revision.
 
 ### Known issues
 

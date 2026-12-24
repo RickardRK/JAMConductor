@@ -122,15 +122,8 @@ local function facePlayer()
 end
 
 local function pickIdleDance()
-  local dances = {}
-  local okSpecies, species = pcall(npc.species)
-  if okSpecies and type(species) == "string" and species ~= "" then
-    table.insert(dances, species .. "dance")
-  end
-  table.insert(dances, "hylotldance")
-  for _, name in ipairs({"armswingdance", "wiggledance", "posedance", "titanic"}) do
-    table.insert(dances, name)
-  end
+  -- Use only generic dance IDs; species-specific ones are not portable across runtimes.
+  local dances = {armswingdance, wiggledance, posedance, titanic}
   return dances[(sb.makeRandomSource():randu32() % #dances) + 1]
 end
 

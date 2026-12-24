@@ -4,11 +4,18 @@ BH Jam turns a placed **Jam Box** into a small NPC band that follows the ABC son
 you play from the Starbound Songbook. In multiplayer, party members can join the
 band with their own instruments.
 
+> Current build: `0.1.0-beta`. The core paths work, but there are known edge
+> cases documented in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
 ## 1. Requirements
 
 - Starbound 1.4.4
 - OpenStarbound 0.1.14 on both client and server
 - The mod installed on both sides for multiplayer
+
+Vanilla Starbound does not support the client-side audio proxy used by BHJam.
+Proxy audio is client-local: the session owner's client plays the proxy sound;
+other clients see the NPC animation but do not get a second audio source.
 
 Do not install this standalone mod together with the original BlackHole test mod:
 they use the same `bh_jam` script context and item/object ids.
@@ -21,13 +28,26 @@ Copy the `starbound-bh-jam` folder into:
 <OpenStarbound>\mods\starbound-bh-jam\
 ```
 
+ABC songs can be placed directly in:
+
+```text
+<OpenStarbound>\assets\user\songs\
+```
+
+This is the vanilla Songbook user-song directory. Whether album subfolders are
+scanned depends on the runtime; if Songbook does not show a song, put the `.abc`
+file directly in `assets/user/songs`.
+
 Start the game once and check `starbound.log`:
 
 ```text
 BH ABC index: N tracks
+BH species index: N species
 ```
 
-If that line is missing, the mod did not load.
+If `BH ABC index` is missing, the mod did not load. `postLoad` may run twice; the
+first `BH species index` can be smaller, and the second is the final count that
+includes loaded mod species.
 
 ## 3. First performance
 
@@ -64,9 +84,13 @@ There is no `/bhjamstop` chat command in this build.
 
 ### Natural end
 
-After the last track ends, the proxies report their end. The owner waits for the
-band to finish and then teleports the NPCs away. Removing or picking up the box
-also despawns that box's band; the NPCs do not drop their instruments.
+In the normal case, after the last track ends the proxies report their end, the
+owner waits for the band to finish, and the NPCs teleport away. Removing or
+picking up the box also despawns that box's band; the NPCs do not drop their
+instruments.
+
+Late-position resume of a short track is a known exception; see
+[KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 ## 5. Party play
 
@@ -111,6 +135,16 @@ armswingdance / wiggledance / posedance / titanic
 ```
 
 If none exists for that species, the NPC uses a happy emote.
+
+Known instrument-incompatible species are excluded by the Jam Box blacklist:
+
+```text
+fuphotonpoptop
+cat
+spiderdroid
+```
+
+`neko` is intentionally allowed.
 
 Existing outpost/space-station NPCs are controlled by their own NPC scripts. BHJam
 can only animate them if their npctype includes `bh_npc_react`; a mod that fully
