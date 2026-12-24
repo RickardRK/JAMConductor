@@ -29,10 +29,6 @@
 - [已知问题](#已知问题)
 - [中文完整说明](docs/USER_GUIDE.zh-CN.md)
 - [English user guide](docs/USER_GUIDE.md)
-- [Workshop 中文简介](docs/WORKSHOP_DESCRIPTION.zh-CN.md)
-- [Workshop English description](docs/WORKSHOP_DESCRIPTION.en.md)
-- [宣传视频脚本](docs/WORKSHOP_VIDEO_SCRIPT.md)
-- [Workshop 发布清单](docs/WORKSHOP_RELEASE_CHECKLIST.md)
 
 ## 功能
 
@@ -152,11 +148,9 @@ Jam Box 的种族池来自：
 
 选择是随机的。某个种族没有可用 humanoid 身体时会自动重试并回退。
 
-待机 dance 会依次尝试：
+待机时会从以下通用舞蹈中随机选择：
 
 ```text
-<species>dance
-hylotldance
 armswingdance / wiggledance / posedance / titanic
 ```
 
@@ -191,55 +185,6 @@ spiderdroid
 - team offer 在 session 存活时可能重复发送。
 - `npcs/base.npctype.patch` 会给所有 NPC 追加兼容脚本，可能和其他重写 NPC 脚本的 mod 冲突。
 - 指挥棒在场景/相机坐标切换时可能产生跨屏长线。
-
-## 仓库结构
-
-```text
-_metadata
-README.md
-CHANGELOG.md
-LICENSE
-player.config.patch
-docs/
-scripts/       bh_jam_player.lua, bh_jam_proxy.lua, bh_jam_index.lua
-npcs/          bh_jammin, bh_npc_react, base.npctype.patch
-objects/       bh_jambox
-items/         bh_conductor, bh_jamaudioproxy
-recipes/       bh_jambox, bh_conductor
-animations/    conductor marker/highlight 资源
-effects/       conductor marker
-particles/     conductor marker
-projectiles/   conductor marker
-stats/         conductor highlight
-```
-
-这个仓库本身就是 asset root，打包时不要再套一层父目录。
-
-## 开发/发布
-
-发布前用安装目录里的 `assets/packed.pak` 做 JSON 和 Lua 校验。目前没有自动化游戏内回归测试。
-
-常用日志：
-
-```text
-bh_jam: performance proxies N assignments M
-bh_jam proxy play target=... kind=... abcLen=... band=...
-bh_jam: rebuilt N proxies for new abc
-bh_jam: activated N parked proxies, active=M
-bh_jam proxy natural end owner=... target=... entity=...
-bh_jam: ended owner performance ...
-bh_jam box: spawn <id> species=<name>
-bh_conductor aim target=...
-```
-
-发布流程：
-
-1. 更新 `_metadata` 和 `CHANGELOG.md`
-2. 用 `assets/packed.pak` 校验
-3. 用 `asset_packer.exe` 打包
-4. 在干净的 `mods` 目录测试
-5. 打 tag，例如 `v0.1.0-beta`
-6. 在 GitHub Release 上传 `.pak` 或源码 zip
 
 ## 许可证
 

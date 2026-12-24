@@ -5,6 +5,7 @@
 ### Docs
 
 - Added an experimental Asterbound compatibility disclaimer to README: limited smoke testing only, not sufficiently tested.
+- Cleaned the README for public users: removed internal Workshop publishing links, repository layout, and development/release workflow sections; updated the dance description to the generic-only fallback.
 
 ### Changed
 
