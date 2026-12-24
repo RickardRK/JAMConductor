@@ -6,6 +6,7 @@
 
 - Added an experimental Asterbound compatibility disclaimer to README: limited smoke testing only, not sufficiently tested.
 - Cleaned the README for public users: removed internal Workshop publishing links, repository layout, and development/release workflow sections; updated the dance description to the generic-only fallback.
+- Corrected the vanilla compatibility wording: `clientEntityMode = "ClientMasterAllowed"` exists in vanilla Starbound; only BHJam's client audio-proxy flow is untested there.
 
 ### Changed
 
@@ -138,4 +139,3 @@ Initial standalone extraction from the BlackHole test mod.
   without notes. Planned fix: duration-aware resume or a late-start probe.
 - Team offer messages can repeat while a team session exists.
 - The NPC compatibility patch is global to all NPC types.
-

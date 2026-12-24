@@ -52,13 +52,13 @@
 - OpenStarbound 0.1.14
 - 多人游戏时，客户端和服务端都要安装
 
-客户端音频代理使用 OpenStarbound 的：
+客户端音频代理使用：
 
 ```lua
 clientEntityMode = "ClientMasterAllowed"
 ```
 
-原版 Starbound 没有这个扩展，proxy 音频无法正常工作。
+`clientEntityMode = "ClientMasterAllowed"` **不是 OpenStarbound 专属**，原版 Starbound 就有（例如原版 `modularmech.vehicle` 和几种 `mechdrone` 都使用它）。但 BHJam 的客户端主控 NPC + 本地 Songbook 音频代理只在 OpenStarbound 上验证过，**原版 Starbound 未测试，不保证可用**。
 
 ## 安装
 

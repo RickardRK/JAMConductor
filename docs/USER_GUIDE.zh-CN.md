@@ -11,7 +11,7 @@ BH Jam 让放置在地上的 **Jam Box** 召唤一支 NPC 乐队，跟随玩家 
 - OpenStarbound 0.1.14（客户端和服务端）
 - 多人游戏时客户端和服务端都要安装本 mod
 
-原版 Starbound 不支持 BHJam 使用的客户端音频 proxy，必须使用 OpenStarbound。proxy 音频只在拥有 session 的客户端本地播放；其他玩家看到 NPC 动作，但不会获得第二份本地音源。
+`clientEntityMode = "ClientMasterAllowed"` 是原版 Starbound 也有的能力（例如原版 modularmech 和 mechdrone），但 BHJam 的客户端音频 proxy 只在 OpenStarbound 0.1.14 上验证过，原版 Starbound 未测试，不保证可用。proxy 音频只在拥有 session 的客户端本地播放；其他玩家看到 NPC 动作，但不会获得第二份本地音源。
 
 **不要**和原来的 BlackHole 测试 mod 同时安装：两者使用相同的 `bh_jam` 脚本上下文和物品/对象 ID。
 
