@@ -198,6 +198,3 @@ spiderdroid
 
 原始 BlackHole 署名已保留。如果复用了其他 MIT 代码，那部分仍保留原 MIT 许可。
 
-## 致谢
-
-原 BlackHole mod 作者：BlackHole。
